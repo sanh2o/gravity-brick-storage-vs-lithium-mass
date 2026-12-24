@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gravityWhPerKg, tonnesForKwh } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('5 storage media listed', () => assert.equal(data.media.length, 5));
+test('1 kg @ 100 m = 0.2724 Wh ideal', () => assert.ok(Math.abs(gravityWhPerKg(100, 1.0) - 0.2724) < 0.001));
+test('75 kWh @ 100 m (85% eff) > 320 tonnes', () => assert.ok(tonnesForKwh(75, 100, 0.85) > 320));
+test('doubling height halves required mass', () => assert.ok(Math.abs(tonnesForKwh(75, 200, 0.85) / tonnesForKwh(75, 100, 0.85) - 0.5) < 1e-9));
+test('doubling kWh doubles required mass', () => assert.ok(Math.abs(tonnesForKwh(150, 100, 0.85) / tonnesForKwh(75, 100, 0.85) - 2) < 1e-9));
+test('LFP pack > 600x 100 m gravity block', () => assert.ok(data.media[3].wh_kg / data.media[0].wh_kg > 600));
+test('diesel > 45,000x gravity block', () => assert.ok(data.media[4].wh_kg / data.media[0].wh_kg > 45000));
+test('pumped hydro 500 m = 5x 100 m block', () => assert.ok(Math.abs(data.media[1].wh_kg / data.media[0].wh_kg - 5) < 0.05));
+test('higher efficiency lowers required mass', () => assert.ok(tonnesForKwh(75, 100, 0.90) < tonnesForKwh(75, 100, 0.70)));
+test('zero kWh needs zero tonnes', () => assert.equal(tonnesForKwh(0, 100, 0.85), 0));
+test('media sorted ascending by density', () => { for(let i=0;i<4;i++) assert.ok(data.media[i].wh_kg < data.media[i+1].wh_kg); });
+test('all densities positive', () => data.media.forEach(m => assert.ok(m.wh_kg > 0)));

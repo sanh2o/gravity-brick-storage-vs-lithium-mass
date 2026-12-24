@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Gravity Bricks vs. Lithium Mass</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #354</div>
+  <h1>How Gravity Bricks vs. Lithium Mass is computed</h1>
+  <p class="thesis">Exact gravitational potential energy E = m·g·h divided by round-trip motor/generator efficiency.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:var(--bg2,#f4f1ea);padding:12px 14px;border-radius:6px;overflow-x:auto">e_grav = g·h·η / 3,600 Wh/kg &nbsp;|&nbsp; Mass = E_kWh / e_grav</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul><li><strong>Classical Mechanics:</strong> g = 9.80665 m/s²; typical LFP pack ~165 Wh/kg, diesel ~12,700 Wh/kg.</li></ul>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul><li>Ignores crane/hoist steel structure mass and land footprint around the tower.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({ brandMain: "m\u00b7g\u00b7h Is Brutally Weak", brandSub: "Concrete Tower vs. LFP Pack", repo: "https://github.com/sanh2o/gravity-brick-storage-vs-lithium-mass", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'meth', footerHtml: '<span>Open data &amp; first principles</span><span>MIT License</span>' });
+</script>
+</body></html>
